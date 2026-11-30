@@ -95,13 +95,17 @@ var CONFIG = {
   casasNaTrilha: 10,
 
   /* ------------------------------------------------------------------------
-     CRÉDITOS (aparecem no pé da tela inicial)
+     CRÉDITOS (botão "Créditos" no canto de baixo da tela inicial)
      - "autor": nome completo de quem criou o jogo.
-     - "curso": curso e instituição. Deixe "" para não mostrar.
+     - "curso" e "instituicao": aparecem embaixo do nome.
+     - "email": endereço para sugestões de melhoria.
+     Deixe "" em qualquer um (menos o autor) para ele não aparecer.
      ------------------------------------------------------------------------ */
   creditos: {
     autor: "Thomas Augusto Klotz",
-    curso: "Tecnologia de Geoprocessamento · UFSM"
+    curso: "Tecnologia em Geoprocessamento",
+    instituicao: "Universidade Federal de Santa Maria (UFSM)",
+    email: "takklotz@hotmail.com"
   },
 
   /* ------------------------------------------------------------------------

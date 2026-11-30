@@ -1168,19 +1168,52 @@ body.na-pergunta .marca { display: none; }
   font-weight: bold;
 }
 
-/* Créditos no canto de baixo, à esquerda, da tela inicial (fora do fluxo,
-   para não empurrar o resto da tela para baixo) */
+/* Botão "Créditos" no canto de baixo, à esquerda, da tela inicial (fora do
+   fluxo, para não empurrar o resto da tela para baixo) */
 #tela-inicial { position: relative; }
-.creditos {
+.botao-creditos {
   position: absolute;
   left: 16px;
   bottom: 8px;
+  font-family: inherit;
   font-size: 15px;
-  color: var(--texto-suave);
-  text-align: left;
+  font-weight: bold;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--principal);
+  background: var(--cartao);
+  color: var(--principal);
+  cursor: pointer;
 }
-.creditos strong {
-  color: var(--texto);
+.botao-creditos:hover {
+  background: var(--principal);
+  color: #ffffff;
+}
+
+/* Janela de créditos (usa o mesmo visual da janela de confirmação) */
+.modal-caixa.caixa-creditos {
+  gap: 10px;
+}
+.modal-caixa.caixa-creditos p {
+  font-size: 22px;
+}
+.modal-caixa.caixa-creditos .creditos-jogo {
+  font-weight: bold;
+  color: var(--principal);
+}
+.modal-caixa.caixa-creditos .creditos-detalhe {
+  color: var(--texto-suave);
+}
+.modal-caixa.caixa-creditos .creditos-sugestao {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 2px dashed #c8c2d8;
+  font-size: 20px;
+}
+.creditos-sugestao a {
+  color: var(--principal);
+  font-weight: bold;
+  overflow-wrap: anywhere;
 }
 
 .caixa-avisos {

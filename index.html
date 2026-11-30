@@ -71,8 +71,8 @@
       <a href="mapa.html" target="_blank">Mapa com as trilhas</a>
     </p>
 
-    <!-- Créditos: o texto vem do config.js (CONFIG.creditos) -->
-    <p id="creditos" class="creditos" hidden></p>
+    <!-- Botão de créditos (canto de baixo, à esquerda); abre a janela de créditos -->
+    <button id="botao-creditos" class="botao-creditos" type="button" hidden>Créditos</button>
 
     <!-- Avisos do verificador de perguntas (aparece só se houver problema) -->
     <details id="avisos-banco" class="caixa-avisos" hidden>
@@ -335,6 +335,25 @@
       <div class="linha-botoes">
         <button id="modal-nao" class="botao botao-secundario" type="button"></button>
         <button id="modal-sim" class="botao botao-principal" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== JANELA DE CRÉDITOS ===================== -->
+  <!-- Os textos vêm do config.js (CONFIG.creditos); o jogo.js preenche -->
+  <div id="janela-creditos" class="modal" hidden>
+    <div class="modal-caixa caixa-creditos" role="dialog" aria-modal="true" aria-labelledby="creditos-titulo">
+      <h2 id="creditos-titulo">Créditos</h2>
+      <p class="creditos-jogo">Quiz Pachamama – Desastres Naturais</p>
+      <p>Criado por <strong id="creditos-autor"></strong></p>
+      <p id="creditos-curso" class="creditos-detalhe"></p>
+      <p id="creditos-instituicao" class="creditos-detalhe"></p>
+      <p id="creditos-sugestao" class="creditos-sugestao">
+        Tem alguma sugestão de melhoria ou alteração?<br>
+        Envie um e-mail para <a id="creditos-email"></a>
+      </p>
+      <div class="linha-botoes">
+        <button id="creditos-fechar" class="botao botao-principal" type="button">Fechar</button>
       </div>
     </div>
   </div>
