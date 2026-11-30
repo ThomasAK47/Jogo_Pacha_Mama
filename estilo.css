@@ -1168,6 +1168,21 @@ body.na-pergunta .marca { display: none; }
   font-weight: bold;
 }
 
+/* Créditos no canto de baixo, à esquerda, da tela inicial (fora do fluxo,
+   para não empurrar o resto da tela para baixo) */
+#tela-inicial { position: relative; }
+.creditos {
+  position: absolute;
+  left: 16px;
+  bottom: 8px;
+  font-size: 15px;
+  color: var(--texto-suave);
+  text-align: left;
+}
+.creditos strong {
+  color: var(--texto);
+}
+
 .caixa-avisos {
   max-width: 900px;
   background: #fff3cd;

@@ -416,7 +416,23 @@ function montarTelaInicial() {
     caixaNiveis.appendChild(botao);
   }
 
+  mostrarCreditos();
   mostrarSituacaoDoBanco();
+}
+
+/* Pé da tela inicial: "Criado por <autor> · <curso>" (textos no config.js). */
+function mostrarCreditos() {
+  var creditos = CONFIG.creditos;
+  if (!creditos || !temTexto(creditos.autor)) return;
+  var linha = document.getElementById("creditos");
+  linha.textContent = "Criado por ";
+  var autor = document.createElement("strong");
+  autor.textContent = creditos.autor.trim();
+  linha.appendChild(autor);
+  if (temTexto(creditos.curso)) {
+    linha.appendChild(document.createTextNode(" · " + creditos.curso.trim()));
+  }
+  linha.hidden = false;
 }
 
 /* Mostra o erro (arquivo ilegível) ou os avisos do perguntas.js. */
