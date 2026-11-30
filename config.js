@@ -95,6 +95,16 @@ var CONFIG = {
   casasNaTrilha: 10,
 
   /* ------------------------------------------------------------------------
+     CRÉDITOS (aparecem no pé da tela inicial)
+     - "autor": nome completo de quem criou o jogo.
+     - "curso": curso e instituição. Deixe "" para não mostrar.
+     ------------------------------------------------------------------------ */
+  creditos: {
+    autor: "Thomas Augusto Klotz",
+    curso: "Tecnologia de Geoprocessamento · UFSM"
+  },
+
+  /* ------------------------------------------------------------------------
      VALORES PADRÃO DAS CONFIGURAÇÕES
      A professora pode mudar estes valores na tela "Configurações".
      O que ela escolher fica salvo no navegador. O botão "Restaurar padrões"
