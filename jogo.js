@@ -416,23 +416,55 @@ function montarTelaInicial() {
     caixaNiveis.appendChild(botao);
   }
 
-  mostrarCreditos();
+  montarCreditos();
   mostrarSituacaoDoBanco();
 }
 
-/* Pé da tela inicial: "Criado por <autor> · <curso>" (textos no config.js). */
-function mostrarCreditos() {
+/* Botão "Créditos" (canto de baixo da tela inicial) e a janela que ele abre.
+   Os textos vêm do config.js (CONFIG.creditos). Sem autor, não há botão. */
+function montarCreditos() {
   var creditos = CONFIG.creditos;
   if (!creditos || !temTexto(creditos.autor)) return;
-  var linha = document.getElementById("creditos");
-  linha.textContent = "Criado por ";
-  var autor = document.createElement("strong");
-  autor.textContent = creditos.autor.trim();
-  linha.appendChild(autor);
-  if (temTexto(creditos.curso)) {
-    linha.appendChild(document.createTextNode(" · " + creditos.curso.trim()));
+
+  document.getElementById("creditos-autor").textContent = creditos.autor.trim();
+  preencherOuEsconder("creditos-curso", creditos.curso);
+  preencherOuEsconder("creditos-instituicao", creditos.instituicao);
+
+  // Frase de sugestões, com o e-mail clicável (abre o programa de e-mail)
+  var temEmail = temTexto(creditos.email);
+  if (temEmail) {
+    var link = document.getElementById("creditos-email");
+    link.textContent = creditos.email.trim();
+    link.href = "mailto:" + creditos.email.trim();
   }
-  linha.hidden = false;
+  document.getElementById("creditos-sugestao").hidden = !temEmail;
+
+  var botao = document.getElementById("botao-creditos");
+  botao.hidden = false;
+  botao.addEventListener("click", abrirCreditos);
+  document.getElementById("creditos-fechar").addEventListener("click", fecharCreditos);
+  // Clicar fora da caixa também fecha
+  document.getElementById("janela-creditos").addEventListener("click", function (evento) {
+    if (evento.target === evento.currentTarget) fecharCreditos();
+  });
+}
+
+function preencherOuEsconder(id, texto) {
+  var elemento = document.getElementById(id);
+  elemento.textContent = temTexto(texto) ? texto.trim() : "";
+  elemento.hidden = !temTexto(texto);
+}
+
+function abrirCreditos() {
+  document.getElementById("janela-creditos").hidden = false;
+}
+
+function fecharCreditos() {
+  document.getElementById("janela-creditos").hidden = true;
+}
+
+function creditosAbertos() {
+  return !document.getElementById("janela-creditos").hidden;
 }
 
 /* Mostra o erro (arquivo ilegível) ou os avisos do perguntas.js. */
@@ -1317,6 +1349,12 @@ function aoApertarTecla(evento) {
     if (ehEspaco || tecla === "Enter") fecharAlertaEGirar();
     else if (tecla === "m" || tecla === "M") alternarSom();
     else if (tecla === "f" || tecla === "F") alternarTelaCheia();
+    return;
+  }
+
+  // Com a janela de créditos aberta, só o ESC funciona (= fechar).
+  if (creditosAbertos()) {
+    if (tecla === "Escape") fecharCreditos();
     return;
   }
 
